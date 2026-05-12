@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ScrapHub - Contact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root{
+      --bg:#020810;--bg-card:#071320;--teal:#00c9a7;--orange:#ff8a3d;
+      --cyan:#37b3ff;--text:#f5f7fd;--muted:#9ba8bf;--border:rgba(255,255,255,.1);
+      --radius:16px;--shadow:0 18px 40px rgba(0,0,0,.6);--transition:.25s ease-out;
+      --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{font-family:var(--font);background:#020810;color:var(--text);scroll-behavior:smooth;}
+    body{
+      min-height:100vh;
+      opacity:0;transform:translateY(-30px);
+      animation:slideDown .7s var(--transition) forwards;
+      background:radial-gradient(circle at top,#132435 0,#020810 55%);
+    }
+    @keyframes slideDown{
+      from{opacity:0;transform:translateY(-30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .main-header{
+      position:sticky;top:0;z-index:1000;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.8rem 5vw;background:rgba(2,8,16,.9);
+      border-bottom:1px solid var(--border);backdrop-filter:blur(16px);
+    }
+    .logo{display:flex;align-items:center;gap:.5rem;font-weight:700;}
+    .logo-icon{font-size:1.3rem;color:var(--teal);}
+    .nav{display:flex;align-items:center;gap:1.2rem;}
+    .nav-link{
+      position:relative;font-size:.93rem;color:var(--muted);text-decoration:none;
+      padding:.15rem 0;transition:color var(--transition),transform var(--transition);
+    }
+    .nav-link::after{
+      content:"";position:absolute;left:0;bottom:0;width:0;height:2px;border-radius:999px;
+      background:linear-gradient(90deg,var(--teal),var(--orange));
+      transition:width var(--transition);
+    }
+    .nav-link:hover{color:var(--text);transform:translateY(-1px);}
+    .nav-link:hover::after,.nav-link.active::after{width:100%;}
+    .nav-link.active{color:var(--teal);}
+    .auth-buttons{display:flex;align-items:center;gap:.6rem;}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      border-radius:999px;padding:.48rem 1rem;font-size:.88rem;
+      border:none;text-decoration:none;cursor:pointer;
+      transition:transform var(--transition),box-shadow var(--transition),
+                 background var(--transition),color var(--transition);
+    }
+    .btn-primary{
+      background:linear-gradient(130deg,var(--teal),var(--orange));
+      color:#02110f;box-shadow:0 10px 26px rgba(0,201,167,.6);
+    }
+    .btn-primary:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 16px 40px rgba(0,201,167,.8);}
+    .btn-outline{background:transparent;color:var(--teal);border:1px solid rgba(0,201,167,.7);}
+    .btn-outline:hover{background:rgba(0,201,167,.08);}
+    .nav-toggle{display:none;flex-direction:column;gap:4px;background:transparent;border:none;cursor:pointer;}
+    .nav-toggle span{width:18px;height:2px;background:var(--text);border-radius:999px;}
+
+    .hero{
+      display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr);
+      gap:2.5rem;padding:2.3rem 5vw 1.8rem;align-items:center;
+    }
+    .hero h1{
+      font-size:clamp(2rem,3.4vw,2.4rem);
+      margin-bottom:.5rem;
+      background:linear-gradient(120deg,#fff,var(--teal),var(--cyan));
+      -webkit-background-clip:text;color:transparent;
+    }
+    .hero p{color:var(--muted);max-width:30rem;}
+    .hero-image{
+      min-height:230px;border-radius:18px;overflow:hidden;position:relative;
+      background-image:
+        linear-gradient(135deg,rgba(55,179,255,.45),rgba(0,201,167,.45)),
+        url("https://images.pexels.com/photos/2569839/pexels-photo-2569839.jpeg");
+      background-size:cover;background-position:center;box-shadow:var(--shadow);
+      animation:contactFloat 9s ease-in-out infinite alternate;
+    }
+    @keyframes contactFloat{
+      0%{transform:scale(1) translateY(0);}
+      100%{transform:scale(1.03) translateY(6px);}
+    }
+    .hero-tag{
+      position:absolute;left:1rem;bottom:1rem;
+      padding:.35rem .9rem;border-radius:999px;background:rgba(2,8,16,.8);
+      border:1px solid rgba(255,255,255,.15);font-size:.78rem;
+    }
+
+    .section{padding:1.3rem 5vw 2.4rem;}
+    .section h2{font-size:1.5rem;margin-bottom:.6rem;}
+    .grid{
+      display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.1fr);gap:2rem;
+    }
+    .card{
+      background:var(--bg-card);border-radius:var(--radius);
+      border:1px solid var(--border);box-shadow:var(--shadow);
+      padding:1.2rem 1.3rem;
+    }
+
+    .form{display:flex;flex-direction:column;gap:.7rem;}
+    .form-group{display:flex;flex-direction:column;gap:.25rem;}
+    .form-group label{font-size:.85rem;color:var(--muted);}
+    .form-group input,.form-group textarea,.form-group select{
+      background:#040c16;border-radius:10px;border:1px solid var(--border);
+      padding:.5rem .7rem;color:var(--text);font-size:.9rem;
+    }
+    .form-group textarea{resize:vertical;}
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus{
+      outline:none;border-color:var(--teal);box-shadow:0 0 0 1px rgba(0,201,167,.6);
+    }
+    .form-success{margin-top:.3rem;font-size:.85rem;color:var(--teal);}
+    .contact-info p{margin:.2rem 0;font-size:.9rem;}
+    .contact-info ul{margin: .3rem 0 0;padding-left:1rem;font-size:.9rem;color:var(--muted);}
+    .mini-map{
+      margin-top:.9rem;min-height:160px;border-radius:14px;
+      background-image:
+        linear-gradient(140deg,rgba(55,179,255,.4),rgba(255,138,61,.4)),
+        url("https://images.pexels.com/photos/327090/pexels-photo-327090.jpeg");
+      background-size:cover;background-position:center;
+      position:relative;overflow:hidden;
+    }
+    .mini-tag{
+      position:absolute;right:1rem;bottom:1rem;
+      padding:.35rem .8rem;border-radius:999px;background:rgba(2,8,16,.8);
+      font-size:.78rem;border:1px solid rgba(255,255,255,.16);
+    }
+
+    .main-footer{
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+      padding:1.2rem 5vw 1.6rem;border-top:1px solid var(--border);
+      background:rgba(2,8,16,.96);margin-top:1.2rem;
+    }
+    .main-footer p{color:var(--muted);font-size:.85rem;max-width:250px;}
+    .footer-center{display:flex;align-items:center;justify-content:center;gap:.6rem;}
+    .social-icon{
+      width:32px;height:32px;border-radius:999px;display:inline-flex;
+      align-items:center;justify-content:center;color:#fff;text-decoration:none;
+      transition:transform var(--transition),box-shadow var(--transition),filter var(--transition);
+    }
+    .social-icon.whatsapp{background:#25d366;}
+    .social-icon.phone{background:#1f9d55;}
+    .social-icon.instagram{
+      background:radial-gradient(circle at 30% 30%,#feda77,#d62976,#962fbf,#4f5bd5);
+    }
+    .social-icon:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 10px 26px rgba(0,0,0,.6);filter:brightness(1.1);}
+    .footer-right{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.85rem;}
+    .footer-right a{text-decoration:none;color:var(--muted);}
+    .footer-right a:hover{color:var(--teal);}
+
+    .floating-whatsapp{
+      position:fixed;width:50px;height:50px;right:20px;bottom:20px;
+      border-radius:50%;background:#25d366;color:#fff;
+      display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;
+      text-decoration:none;box-shadow:0 18px 50px rgba(0,0,0,.8);z-index:1200;
+      transition:transform var(--transition),box-shadow var(--transition),background var(--transition);
+    }
+    .floating-whatsapp:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 24px 60px rgba(0,0,0,.9);background:#1ebe5d;}
+
+    @media(max-width:900px){.hero,.grid{grid-template-columns:minmax(0,1fr);}}
+    @media(max-width:768px){
+      .main-header{padding-inline:4vw;}
+      .nav{
+        position:fixed;inset:3.3rem 4vw auto 4vw;
+        flex-direction:column;align-items:flex-start;gap:.8rem;
+        padding:.9rem 1rem;border-radius:12px;background:rgba(2,8,16,.98);
+        border:1px solid var(--border);
+        transform:translateY(-130%);opacity:0;pointer-events:none;
+        transition:transform var(--transition),opacity var(--transition);
+      }
+      .nav.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+      .auth-buttons{display:none;}
+      .nav-toggle{display:flex;}
+      .hero,.section{padding-inline:4vw;}
+    }
+    @media(max-width:560px){.floating-whatsapp{right:15px;bottom:15px;}}
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <div class="logo">
+    <span class="logo-icon"><i class="fa-solid fa-recycle"></i></span><span>ScrapHub</span>
+  </div>
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="scrap-rates.html" class="nav-link">Scrap Rates</a>
+    <a href="contact.html" class="nav-link active">Contact</a>
+    <a href="feedback.html" class="nav-link">Feedback</a>
+  </nav>
+  <div class="auth-buttons">
+    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+  </div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Contact ScrapHub Support</h1>
+    <p>Reach out for rate clarifications, bulk pickups, partnerships, or any queries related to your scrap journey.</p>
+  </div>
+  <div class="hero-image">
+    <div class="hero-tag">Human + Digital Support</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid">
+    <div class="card">
+      <h2>Send a Message</h2>
+      <form class="form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="Enter your phone number" />
+        </div>
+        <div class="form-group">
+          <label for="topic">I’m contacting about</label>
+          <select id="topic">
+            <option>Household Scrap Pickup</option>
+            <option>Industrial Scrap Management</option>
+            <option>Vendor / Partner Onboarding</option>
+            <option>Rate Clarification</option>
+            <option>Other Query</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Describe your requirement"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p id="contactSuccess" class="form-success" style="display:none;">Your message has been submitted.</p>
+      </form>
+    </div>
+    <div class="card contact-info">
+      <h2>Contact Details</h2>
+      <p><strong>Email:</strong> support@scraphub.in</p>
+      <p><strong>Phone:</strong> +91-88086-04658</p>
+      <p><strong>Service Hours:</strong> 9:00 AM – 8:00 PM (Mon–Sat)</p>
+      <h3 style="margin-top:.6rem;font-size:1rem;">Service Areas</h3>
+      <ul>
+        <li>Mumbai, Navi Mumbai, Thane</li>
+        <li>Delhi NCR</li>
+        <li>Bangalore Urban</li>
+        <li>Hyderabad & Secunderabad</li>
+      </ul>
+      <div class="mini-map">
+        <div class="mini-tag">Pickup Coverage Snapshot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div>
+    <h3>ScrapHub</h3>
+    <p>Use this contact page for support with pricing, pickups, and vendor onboarding.</p>
+  </div>
+  <div class="footer-center">
+    <a href="https://wa.me/919000000000" class="social-icon whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="tel:+919000000000" class="social-icon phone"><i class="fa-solid fa-phone"></i></a>
+    <a href="https://instagram.com" class="social-icon instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+  <div class="footer-right">
+    <a href="scrap-rates.html">Scrap Rates</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/919000000000" class="floating-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+  const navToggle = document.getElementById("navToggle");
+  const mainNav = document.getElementById("mainNav");
+  if (navToggle && mainNav) {
+    navToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+  }
+  const contactForm = document.getElementById("contactForm");
+  const contactSuccess = document.getElementById("contactSuccess");
+  if (contactForm && contactSuccess) {
+    contactForm.addEventListener("submit", e => {
+      e.preventDefault();
+      contactSuccess.style.display = "block";
+      contactForm.reset();
+      setTimeout(()=>contactSuccess.style.display="none",3000);
+    });
+  }
+</script>
+</body>
+</html>
